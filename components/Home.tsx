@@ -1,80 +1,435 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArrowUpRight,
+  Bot,
+  Check,
+  Copy,
+  Database,
+  FileText,
+  Gauge,
+  Network,
+} from "lucide-react";
+import {
+  SiExpress,
+  SiGithubactions,
+  SiLaravel,
+  SiMongodb,
+  SiMongoose,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPrisma,
+  SiReact,
+  SiReactquery,
+  SiRedux,
+  SiSwagger,
+  SiTailwindcss,
+  SiTypescript,
+  SiVitest,
+  SiVuedotjs,
+} from "react-icons/si";
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface ImpactMetric {
+  id: string;
+  label: string;
+  value: string;
+  domain: string;
+  summary: string;
+  techniques: string[];
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const IMPACT_METRICS: ImpactMetric[] = [
+  {
+    id: "lighthouse",
+    label: "Lighthouse Score",
+    value: "62 → 90+",
+    domain: "Front-End Performance",
+    summary:
+      "Raised production Lighthouse performance from 62 to 90+ while cutting front-end bundle size by ~35%.",
+    techniques: [
+      "Route-level code splitting",
+      "Lazy loading & image optimisation",
+      "React.memo, useMemo, useCallback",
+    ],
+    icon: Gauge,
+  },
+  {
+    id: "api",
+    label: "Redundant API Calls",
+    value: "-40%",
+    domain: "State & Network Layer",
+    summary:
+      "Integrated REST APIs with centralised error handling, loading states, and retries using Redux Toolkit and React Query.",
+    techniques: [
+      "Server-state caching",
+      "Optimistic UI updates",
+      "Centralised retry & error boundaries",
+    ],
+    icon: Network,
+  },
+  {
+    id: "records",
+    label: "Enterprise Dashboards",
+    value: "10,000+",
+    domain: "Database & Query Tuning",
+    summary:
+      "Designed relational schemas and optimised MySQL queries with server-side pagination and filtering for data-heavy views.",
+    techniques: [
+      "Server-side pagination & filtering",
+      "MySQL query optimisation",
+      "Prisma & Mongoose schema management",
+    ],
+    icon: Database,
+  },
+  {
+    id: "mcp",
+    label: "Scoped AI Tooling",
+    value: "RBAC + MCP",
+    domain: "LLM & MCP Integration",
+    summary:
+      "Built an MCP server with LLM APIs exposing permission-scoped tools so AI actions respect staff and admin roles.",
+    techniques: [
+      "JWT / OAuth & API keys",
+      "Role-based tool scoping",
+      "OpenAPI / Swagger documentation",
+    ],
+    icon: Bot,
+  },
+];
+
+const MARQUEE_STACK: {
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { label: "React.js", icon: SiReact },
+  { label: "Next.js", icon: SiNextdotjs },
+  { label: "Vue.js", icon: SiVuedotjs },
+  { label: "TypeScript", icon: SiTypescript },
+  { label: "Node.js", icon: SiNodedotjs },
+  { label: "Express.js", icon: SiExpress },
+  { label: "Laravel", icon: SiLaravel },
+  { label: "MongoDB", icon: SiMongodb },
+  { label: "MySQL", icon: SiMysql },
+  { label: "Prisma", icon: SiPrisma },
+  { label: "Mongoose", icon: SiMongoose },
+  { label: "Redux Toolkit", icon: SiRedux },
+  { label: "React Query", icon: SiReactquery },
+  { label: "Tailwind CSS", icon: SiTailwindcss },
+  { label: "OpenAPI / Swagger", icon: SiSwagger },
+  { label: "MCP & LLM APIs", icon: Bot },
+  { label: "GitHub Actions CI/CD", icon: SiGithubactions },
+  { label: "TestCafe & Vitest", icon: SiVitest },
+];
 
 export default function Home() {
+  const [activeId, setActiveId] = useState<string>(IMPACT_METRICS[0].id);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const activeMetric =
+    IMPACT_METRICS.find((m) => m.id === activeId) ?? IMPACT_METRICS[0];
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("bhuvioffcl07@gmail.com");
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      window.location.href = "mailto:bhuvioffcl07@gmail.com";
+    }
+  };
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from("[data-hero-reveal]", {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+
+        if (gridRef.current && sectionRef.current) {
+          gsap.to(gridRef.current, {
+            y: 70,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative min-h-screen w-full bg-gradient-to-br from-bg-color via-second-bg-color to-bg-color flex items-center justify-center overflow-hidden pt-24 md:pt-28 lg:pt-32"
+      className="relative overflow-hidden pt-28 pb-10 sm:pt-36 sm:pb-12 border-b border-border"
     >
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-main-color/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-color/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-start/5 rounded-full blur-3xl animate-pulse delay-500"></div>
+      {/* Atmospheric crimson radial spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full blur-3xl opacity-20 dark:opacity-25"
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--color-accent)) 0%, transparent 70%)",
+        }}
+      />
+
+      {/* Architectural coordinate grid with scroll parallax */}
+      <div
+        ref={gridRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.22]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgb(var(--color-border)) 1px, transparent 1px), linear-gradient(to bottom, rgb(var(--color-border)) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 25%, black 30%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 25%, black 30%, transparent 100%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center pb-16">
+        <div className="lg:col-span-7 space-y-6">
+          <div
+            data-hero-reveal
+            className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-ink px-3.5 py-1.5 rounded-full border border-border bg-surface/90 backdrop-blur-sm"
+          >
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+            </span>
+            <span>Immediate joiner · Coimbatore, Tamil Nadu</span>
+          </div>
+
+          <div className="space-y-3">
+            <h1
+              data-hero-reveal
+              className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[1.05]"
+            >
+              Bhuvanesvaran R
+            </h1>
+            <div data-hero-reveal className="flex items-center gap-3">
+              <span className="h-0.5 w-8 bg-accent rounded-full" aria-hidden="true" />
+              <p className="font-display text-xl sm:text-2xl text-accent font-semibold">
+                Full-Stack Developer
+              </p>
+            </div>
+          </div>
+
+          <p
+            data-hero-reveal
+            className="text-base sm:text-lg text-muted leading-relaxed max-w-[56ch]"
+          >
+            3+ years at <strong className="text-ink font-medium">Sumanas Technologies</strong>{" "}
+            building React, Next.js, Vue.js, Node.js, and Laravel platforms end
+            to end.
+          </p>
+
+          <div
+            data-hero-reveal
+            className="flex flex-wrap items-center gap-3 pt-2"
+          >
+            <a
+              href="/assets/Bhuvaneshvaran_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors shadow-lg shadow-accent/20"
+            >
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span>View Resume</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-surface text-ink text-sm font-medium hover:border-accent/60 transition-colors"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check className="w-4 h-4 text-accent" aria-hidden="true" />
+                  <span>Copied Email</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4 text-muted" aria-hidden="true" />
+                  <span>bhuvioffcl07@gmail.com</span>
+                </>
+              )}
+            </button>
+
+            <a
+              href="https://www.linkedin.com/in/bhuvanesvaranr007"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-2.5 text-sm font-medium text-muted hover:text-accent transition-colors"
+            >
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div data-hero-reveal className="lg:col-span-5">
+          <div className="rounded-xl border border-border bg-surface/95 backdrop-blur-md overflow-hidden shadow-2xl shadow-black/25">
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between bg-canvas/40">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-accent/80" aria-hidden="true" />
+                <span className="text-xs font-medium text-ink">
+                  Production Impact Deck
+                </span>
+              </div>
+              <span className="font-mono text-[11px] text-accent">
+                Verified Metrics
+              </span>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Production impact metrics"
+              className="grid grid-cols-2 border-b border-border bg-canvas/30"
+            >
+              {IMPACT_METRICS.map((metric) => {
+                const isSelected = metric.id === activeMetric.id;
+                const Icon = metric.icon;
+                return (
+                  <button
+                    key={metric.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-controls={`panel-${metric.id}`}
+                    id={`tab-${metric.id}`}
+                    onClick={() => setActiveId(metric.id)}
+                    className={`relative text-left px-4 py-3.5 transition-colors ${
+                      isSelected
+                        ? "bg-surface text-ink"
+                        : "text-muted hover:text-ink hover:bg-surface/50"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-sm font-bold text-ink">
+                        {metric.value}
+                      </span>
+                      <Icon
+                        className={`w-4 h-4 ${
+                          isSelected ? "text-accent" : "text-muted"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="text-xs text-muted mt-0.5 truncate">
+                      {metric.label}
+                    </div>
+                    {isSelected && (
+                      <motion.div
+                        layoutId="impact-tab-indicator"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeMetric.id}
+                role="tabpanel"
+                id={`panel-${activeMetric.id}`}
+                aria-labelledby={`tab-${activeMetric.id}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="p-5 space-y-4"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-mono text-accent">
+                    {activeMetric.domain}
+                  </span>
+                  <span className="font-mono text-xs text-muted">
+                    {activeMetric.value}
+                  </span>
+                </div>
+
+                <p className="text-sm text-ink leading-relaxed">
+                  {activeMetric.summary}
+                </p>
+
+                <ul className="space-y-1.5 pt-1">
+                  {activeMetric.techniques.map((tech) => (
+                    <li
+                      key={tech}
+                      className="flex items-center gap-2 text-xs text-muted"
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{tech}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
 
-      {/* Grid pattern overlay */}
-      <div className="absolute inset-0 bg-[url('/patterns/grid.svg')] opacity-30"></div>
-
-      <div className="relative z-10 text-center px-6 max-w-6xl mx-auto mt-6 md:mt-8">
-        {/* Greeting badges */}
-        <div className="flex flex-wrap justify-center items-center gap-4 mb-8 animate-fade-in-up">
-          <span className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-main-color to-accent-color text-bg-color text-lg font-bold rounded-full shadow-lg transform hover:scale-105 transition-all duration-300">
-            <i className="bx bx-waving-hand mr-2 text-xl"></i>
-            Hello World!
-          </span>
-          <span className="inline-flex items-center px-6 py-3 bg-card-bg border border-card-border text-main-color text-lg font-bold rounded-full backdrop-blur-sm transform hover:scale-105 transition-all duration-300">
-            <i className="bx bx-code-alt mr-2 text-xl"></i>
-            I'm a Developer
-          </span>
+      {/* Highlighted Infinite Tech Stack Marquee */}
+      <div
+        aria-label="Core technology stack"
+        className="relative z-10 border-y border-accent/25 bg-surface/90 backdrop-blur-sm py-3.5 overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-accent/[0.04]"
+        />
+        <div className="relative flex w-max animate-marquee">
+          {[...MARQUEE_STACK, ...MARQUEE_STACK].map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <span
+                key={`${item.label}-${idx}`}
+                className="inline-flex items-center gap-2 mx-2 px-3.5 py-1.5 rounded-full bg-canvas/80 border border-border font-mono text-xs font-medium text-ink whitespace-nowrap"
+              >
+                <Icon className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
+              </span>
+            );
+          })}
         </div>
-
-        {/* Main heading with gradient text */}
-        <h1 className="text-4xl sm:text-7xl md:text-7xl lg:text-8xl font-black leading-none mb-6 animate-fade-in-up animation-delay-200">
-          <span className="bg-gradient-to-r from-text-color via-main-color to-accent-color bg-clip-text text-transparent">
-            Bhuvanesvaran R
-          </span>
-        </h1>
-
-        {/* Subtitle with typing effect */}
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-second-color mb-8 animate-fade-in-up animation-delay-400">
-          <span className="text-main-color">Software Engineer</span>
-          <span className="text-accent-color animate-pulse">.</span>
-        </h2>
-
-        {/* Description */}
-        <p className="text-lg sm:text-sm md:text-xl text-second-color leading-relaxed mb-12 max-w-4xl mx-auto animate-fade-in-up animation-delay-600">
-          Software Engineer with experience building scalable, responsive UIs
-          and features across React.js, Next.js, and Angular.js. Comfortable
-          collaborating in Agile teams, shipping features, writing automated
-          tests with TestCafe, and integrating REST APIs. Strong focus on
-          performance, accessibility, and clean, maintainable code.
-        </p>
-
-        {/* CTA buttons */}
-        <div className="flex flex-wrap justify-center items-center gap-6 animate-fade-in-up animation-delay-800">
-          <a
-            href="/assets/Bhuvaneshvaran_Resume.pdf"
-            target="_blank"
-            className="group relative px-8 py-3 bg-gradient-to-r from-main-color to-accent-color text-bg-color text-lg font-bold rounded-full shadow-2xl transform hover:scale-110 hover:shadow-main-color/25 transition-all duration-300 overflow-hidden"
-          >
-            <span className="relative z-10 flex items-center">
-              <i className="bx bxs-download mr-2 text-xl"></i>
-              Download Resume
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-accent-color to-main-color opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          </a>
-
-          <a
-            href="#contact"
-            className="group px-8 py-4 bg-transparent border-2 border-main-color text-main-color text-lg font-bold rounded-full hover:bg-main-color hover:text-bg-color transform hover:scale-110 transition-all duration-300 flex items-center"
-          >
-            <i className="bx bxs-rocket mr-2 text-xl group-hover:rotate-12 transition-transform duration-300"></i>
-            Let's Work Together
-          </a>
-        </div>
-
-        {/* Scroll indicator */}
       </div>
     </section>
   );

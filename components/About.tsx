@@ -1,178 +1,146 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Award, GraduationCap } from "lucide-react";
+import SpotlightCard from "./SpotlightCard";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const EDUCATION = [
+  {
+    degree: "M.Sc Computer Science",
+    institution: "Dr. N.G.P Arts & Science College",
+    period: "2021 – 2023",
+  },
+  {
+    degree: "B.Sc Computer Science",
+    institution: "Dr. N.G.P Arts & Science College",
+    period: "2018 – 2021",
+  },
+];
+
+const CERTIFICATIONS = [
+  {
+    title: "Full-Stack Web Development",
+    issuer: "UpGrad",
+    year: "2024",
+  },
+  {
+    title: "NCAT — National Level Top 10 Rank",
+    issuer: "National Creativity Aptitude Test",
+    year: "2023",
+  },
+];
 
 export default function About() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from("[data-credential-card]", {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.12,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "[data-credentials-grid]",
+            start: "top 85%",
+            once: true,
+          },
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
-      id="about"
-      className="section-padding bg-second-bg-color relative overflow-hidden"
+      ref={sectionRef}
+      id="credentials"
+      className="py-20 px-4 sm:px-6 lg:px-8 border-b border-border"
     >
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 right-20 w-64 h-64 bg-main-color rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-64 h-64 bg-accent-color rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-black leading-none mb-6">
-            About{" "}
-            <span className="bg-gradient-to-r from-main-color to-accent-color bg-clip-text text-transparent">
-              Me
-            </span>
+      <div className="max-w-[1360px] mx-auto space-y-12">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+            Education & Certifications
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-main-color to-accent-color mx-auto rounded-full"></div>
+          <p className="text-muted text-base">
+            Academic foundation in computer science and verified credentials.
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Profile Image */}
-          <div className="relative group">
-            <div className="relative overflow-hidden rounded-2xl shadow-2xl">
-              <img
-                src="/assets/aboout.JPG"
-                alt="Bhuvanesvaran R - Software Engineer"
-                className="w-full h-[520px] object-cover transform group-hover:scale-110 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-bg-color/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
-
-            {/* Floating info card */}
-            <div className="absolute -bottom-6 -right-6 bg-card-bg border border-card-border backdrop-blur-md rounded-xl p-4 shadow-2xl">
-              <div className="flex items-center space-x-3">
-                <div className="w-3 h-3 bg-main-color rounded-full animate-pulse"></div>
-                <span className="text-main-color font-semibold">
-                  Available for work
+        <div data-credentials-grid className="grid md:grid-cols-2 gap-6">
+          <SpotlightCard data-credential-card className="p-6">
+            <div className="space-y-5">
+              <div className="flex items-center gap-2.5 pb-3 border-b border-border">
+                <span className="p-1.5 rounded-md bg-accent/10 text-accent">
+                  <GraduationCap className="w-4 h-4" aria-hidden="true" />
                 </span>
+                <h3 className="font-display text-lg font-semibold text-ink">
+                  Education
+                </h3>
+              </div>
+              <div className="space-y-5">
+                {EDUCATION.map((item) => (
+                  <div
+                    key={item.degree}
+                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"
+                  >
+                    <div>
+                      <p className="text-base font-medium text-ink">
+                        {item.degree}
+                      </p>
+                      <p className="text-sm text-muted">{item.institution}</p>
+                    </div>
+                    <span className="font-mono text-xs text-accent shrink-0">
+                      {item.period}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
+          </SpotlightCard>
 
-          {/* About Content */}
-          <div className="space-y-8">
-            {/* Introduction */}
-            <div>
-              <h3 className="text-2xl md:text-3xl font-bold text-text-color mb-4">
-                Software Engineer{" "}
-                <span className="text-main-color">
-                  (React, Next.js, Angular.js)
+          <SpotlightCard data-credential-card className="p-6">
+            <div className="space-y-5">
+              <div className="flex items-center gap-2.5 pb-3 border-b border-border">
+                <span className="p-1.5 rounded-md bg-accent/10 text-accent">
+                  <Award className="w-4 h-4" aria-hidden="true" />
                 </span>
-              </h3>
-              <p className="text-lg text-second-color leading-relaxed">
-                I build responsive, accessible, and performant web applications.
-                I’ve shipped features across multiple releases, collaborated in
-                Agile teams, and improved delivery speed with end-to-end
-                automation using TestCafe. Passionate about clean code, reusable
-                components, and great user experiences.
-              </p>
-            </div>
-
-            {/* Key Information */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-card-bg border border-card-border rounded-xl p-6 backdrop-blur-sm hover:border-main-color/50 transition-all duration-300">
-                <div className="flex items-center space-x-3 mb-3">
-                  <i className="bx bx-graduation text-2xl text-main-color"></i>
-                  <h4 className="text-lg font-semibold text-text-color">
-                    Education
-                  </h4>
-                </div>
-                <div className="space-y-2">
-                  <div>
-                    <p className="text-second-color">M.Sc. Computer Science</p>
-                    <p className="text-sm text-main-color">
-                      Dr.N.G.P Arts and Science College (2021–2023) • GPA 7.2
-                    </p>
+                <h3 className="font-display text-lg font-semibold text-ink">
+                  Certifications & Recognition
+                </h3>
+              </div>
+              <div className="space-y-5">
+                {CERTIFICATIONS.map((cert) => (
+                  <div
+                    key={cert.title}
+                    className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1"
+                  >
+                    <div>
+                      <p className="text-base font-medium text-ink">
+                        {cert.title}
+                      </p>
+                      <p className="text-sm text-muted">{cert.issuer}</p>
+                    </div>
+                    <span className="font-mono text-xs text-accent shrink-0">
+                      {cert.year}
+                    </span>
                   </div>
-                  <div>
-                    <p className="text-second-color">B.Sc. Computer Science</p>
-                    <p className="text-sm text-main-color">
-                      Dr.N.G.P Arts and Science College (2018–2021) • GPA 6.2
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-card-bg border border-card-border rounded-xl p-6 backdrop-blur-sm hover:border-main-color/50 transition-all duration-300">
-                <div className="flex items-center space-x-3 mb-3">
-                  <i className="bx bx-code-alt text-2xl text-main-color"></i>
-                  <h4 className="text-lg font-semibold text-text-color">
-                    Experience
-                  </h4>
-                </div>
-                <p className="text-second-color">Software Development</p>
-                <p className="text-sm text-main-color">
-                  2023–2025 • Sumanas Technologies
-                </p>
-              </div>
-
-              <div className="bg-card-bg border border-card-border rounded-xl p-6 backdrop-blur-sm hover:border-main-color/50 transition-all duration-300">
-                <div className="flex items-center space-x-3 mb-3">
-                  <i className="bx bx-map text-2xl text-main-color"></i>
-                  <h4 className="text-lg font-semibold text-text-color">
-                    Location
-                  </h4>
-                </div>
-                <p className="text-second-color">Coimbatore, India</p>
-                <p className="text-sm text-main-color">Open to Remote</p>
-              </div>
-
-              <div className="bg-card-bg border border-card-border rounded-xl p-6 backdrop-blur-sm hover:border-main-color/50 transition-all duration-300">
-                <div className="flex items-center space-x-3 mb-3">
-                  <i className="bx bx-time text-2xl text-main-color"></i>
-                  <h4 className="text-lg font-semibold text-text-color">
-                    Status
-                  </h4>
-                </div>
-                <p className="text-second-color">Available</p>
-                <p className="text-sm text-main-color">Full-time & Freelance</p>
+                ))}
               </div>
             </div>
-
-            {/* Personal Qualities */}
-            <div className="bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl p-6">
-              <h4 className="text-xl font-semibold text-text-color mb-4 flex items-center">
-                <i className="bx bx-star text-main-color mr-2"></i>
-                What Drives Me
-              </h4>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="flex items-center space-x-2">
-                  <i className="bx bx-check-circle text-main-color"></i>
-                  <span className="text-second-color">Problem Solving</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <i className="bx bx-check-circle text-main-color"></i>
-                  <span className="text-second-color">Clean Code</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <i className="bx bx-check-circle text-main-color"></i>
-                  <span className="text-second-color">User Experience</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <i className="bx bx-check-circle text-main-color"></i>
-                  <span className="text-second-color">Continuous Learning</span>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
-              <a
-                href="/assets/Bhuvaneshvaran_Resume.pdf"
-                target="_blank"
-                className="group px-6 py-3 bg-gradient-to-r from-main-color to-accent-color text-bg-color font-semibold rounded-full hover:shadow-lg hover:shadow-main-color/25 transform hover:scale-105 transition-all duration-300 flex items-center"
-              >
-                <i className="bx bxs-file-pdf mr-2 group-hover:rotate-12 transition-transform duration-300"></i>
-                View Full Resume
-              </a>
-
-              <a
-                href="#contact"
-                className="px-6 py-3 border-2 border-main-color text-main-color font-semibold rounded-full hover:bg-main-color hover:text-bg-color transform hover:scale-105 transition-all duration-300 flex items-center"
-              >
-                <i className="bx bxs-chat mr-2"></i>
-                Let's Discuss
-              </a>
-            </div>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "PORTPOLIO | BHUVI",
-  description: "Front-End Developer Portfolio",
+  title: "Bhuvanesvaran R — Full-Stack Developer",
+  description:
+    "Full-Stack Developer with 3+ years at Sumanas Technologies building React.js/Next.js/Vue.js front ends, Node.js/Express & Laravel APIs, MongoDB/MySQL data models, and scoped LLM/MCP integrations.",
 };
 
 export default function RootLayout({
@@ -15,14 +13,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"
-        />
-      </head>
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className="bg-canvas text-ink font-sans antialiased selection:bg-accent/30 selection:text-ink">
+        {children}
+      </body>
     </html>
   );
 }

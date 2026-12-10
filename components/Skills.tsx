@@ -1,234 +1,298 @@
-import React from "react";
+"use client";
 
-interface Skill {
-  icon: string;
-  title: string;
-  description: string;
-  level: number;
-  category: string;
+import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  Bot,
+  Code2,
+  Cpu,
+  Database,
+  Gauge,
+  KeyRound,
+  Layers,
+  Server,
+  ShieldCheck,
+  Terminal,
+  Wrench,
+  Zap,
+} from "lucide-react";
+import {
+  SiAnthropic,
+  SiAxios,
+  SiBootstrap,
+  SiCss,
+  SiExpress,
+  SiGit,
+  SiGithubactions,
+  SiGooglechrome,
+  SiHtml5,
+  SiJavascript,
+  SiLaravel,
+  SiLighthouse,
+  SiMongodb,
+  SiMongoose,
+  SiMui,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPrisma,
+  SiReact,
+  SiReactquery,
+  SiRedux,
+  SiStrapi,
+  SiSwagger,
+  SiTailwindcss,
+  SiTestinglibrary,
+  SiTypescript,
+  SiVitest,
+  SiVuedotjs,
+} from "react-icons/si";
+import SpotlightCard from "./SpotlightCard";
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface SkillItem {
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
-const skillsData: Skill[] = [
+interface SkillGroup {
+  category: string;
+  items: SkillItem[];
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const SKILL_GROUPS: SkillGroup[] = [
   {
-    icon: "bx bxl-html5",
-    title: "HTML",
-    description: "Semantic, accessible markup.",
-    level: 95,
     category: "Frontend",
+    icon: Code2,
+    items: [
+      { label: "React.js", icon: SiReact },
+      { label: "Next.js", icon: SiNextdotjs },
+      { label: "Vue.js", icon: SiVuedotjs },
+      { label: "JavaScript (ES6+)", icon: SiJavascript },
+      { label: "TypeScript", icon: SiTypescript },
+      { label: "HTML5", icon: SiHtml5 },
+      { label: "CSS3", icon: SiCss },
+      { label: "Redux / Redux Toolkit", icon: SiRedux },
+      { label: "React Query", icon: SiReactquery },
+      { label: "Axios", icon: SiAxios },
+      { label: "Tailwind CSS", icon: SiTailwindcss },
+      { label: "Material UI", icon: SiMui },
+      { label: "Bootstrap", icon: SiBootstrap },
+    ],
   },
   {
-    icon: "bx bxl-css3",
-    title: "CSS",
-    description: "Responsive layouts, Flexbox, Grid, animations.",
-    level: 90,
-    category: "Frontend",
+    category: "Backend & APIs",
+    icon: Server,
+    items: [
+      { label: "Node.js", icon: SiNodedotjs },
+      { label: "Express.js", icon: SiExpress },
+      { label: "REST API design & integration", icon: Server },
+      { label: "Backend business logic", icon: Cpu },
+      { label: "OpenAPI / Swagger", icon: SiSwagger },
+      { label: "JWT, OAuth & API keys", icon: KeyRound },
+      { label: "Role-Based Access Control", icon: ShieldCheck },
+      { label: "Laravel (PHP)", icon: SiLaravel },
+    ],
   },
   {
-    icon: "bx bxl-javascript",
-    title: "JavaScript",
-    description: "ES6+, async/await, modular patterns.",
-    level: 85,
-    category: "Frontend",
+    category: "Databases",
+    icon: Database,
+    items: [
+      { label: "SQL", icon: Database },
+      { label: "MySQL", icon: SiMysql },
+      { label: "MongoDB", icon: SiMongodb },
+      { label: "Relational schema design", icon: Layers },
+      { label: "Query optimisation", icon: Zap },
+      { label: "Pagination & caching", icon: Database },
+      { label: "Prisma", icon: SiPrisma },
+      { label: "Mongoose", icon: SiMongoose },
+    ],
   },
   {
-    icon: "bx bxl-react",
-    title: "React.js",
-    description: "Hooks, context, reusable components.",
-    level: 90,
-    category: "Frontend",
+    category: "Production & Quality",
+    icon: ShieldCheck,
+    items: [
+      { label: "Production deployment & debugging", icon: Wrench },
+      { label: "GitHub Actions (CI/CD)", icon: SiGithubactions },
+      { label: "Git", icon: SiGit },
+      { label: "Agile / Scrum", icon: Layers },
+      { label: "Code reviews", icon: Code2 },
+      { label: "TestCafe", icon: Terminal },
+      { label: "Vitest", icon: SiVitest },
+      { label: "React Testing Library", icon: SiTestinglibrary },
+      { label: "Chrome DevTools", icon: SiGooglechrome },
+      { label: "React Profiler", icon: SiReact },
+    ],
   },
   {
-    icon: "bx bxl-react",
-    title: "Next.js",
-    description: "App Router, SSR/SSG, API routes.",
-    level: 85,
-    category: "Frontend",
+    category: "Performance",
+    icon: Gauge,
+    items: [
+      { label: "Code splitting", icon: Layers },
+      { label: "Lazy loading", icon: Zap },
+      { label: "Memoization (React.memo, useMemo, useCallback)", icon: SiReact },
+      { label: "Bundle optimisation", icon: Gauge },
+      { label: "SSR", icon: SiNextdotjs },
+      { label: "Lighthouse", icon: SiLighthouse },
+    ],
   },
   {
-    icon: "bx bxl-angular",
-    title: "Angular.js",
-    description: "Dashboards, components, services.",
-    level: 75,
-    category: "Frontend",
-  },
-  {
-    icon: "bx bxl-typescript",
-    title: "TypeScript",
-    description: "Type-safe React/Node apps.",
-    level: 80,
-    category: "Programming",
-  },
-  {
-    icon: "bx bxl-nodejs",
-    title: "Node.js",
-    description: "API integration, tooling.",
-    level: 75,
-    category: "Backend",
-  },
-  {
-    icon: "bx bx-data",
-    title: "MySQL",
-    description: "Schema design, queries.",
-    level: 70,
-    category: "Database",
-  },
-  {
-    icon: "bx bxl-tailwind-css",
-    title: "Tailwind CSS",
-    description: "Utility-first, responsive UI.",
-    level: 90,
-    category: "Frontend",
-  },
-  {
-    icon: "bx bxl-bootstrap",
-    title: "Bootstrap",
-    description: "Components, grid, utilities.",
-    level: 80,
-    category: "Frontend",
-  },
-  {
-    icon: "bx bx-test-tube",
-    title: "TestCafe",
-    description: "E2E automation and CI.",
-    level: 70,
-    category: "Tools",
-  },
-  {
-    icon: "bx bx-cube",
-    title: "Strapi CMS",
-    description: "Headless CMS integration.",
-    level: 70,
-    category: "Tools",
-  },
-  {
-    icon: "bx bxl-git",
-    title: "Git",
-    description: "Branching, reviews, CI.",
-    level: 85,
-    category: "Tools",
+    category: "AI & Dev Tools",
+    icon: Bot,
+    items: [
+      { label: "LLM API integration", icon: Bot },
+      { label: "MCP server development", icon: Terminal },
+      { label: "Cursor", icon: Code2 },
+      { label: "Claude (AI-assisted development)", icon: SiAnthropic },
+      { label: "Strapi CMS", icon: SiStrapi },
+    ],
   },
 ];
 
+const CATEGORIES = ["All", ...SKILL_GROUPS.map((g) => g.category)];
+
 export default function Skills() {
-  // Group skills by category
-  const skillsByCategory = skillsData.reduce((acc, skill) => {
-    if (!acc[skill.category]) {
-      acc[skill.category] = [];
-    }
-    acc[skill.category].push(skill);
-    return acc;
-  }, {} as Record<string, typeof skillsData>);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const visibleGroups =
+    selectedCategory === "All"
+      ? SKILL_GROUPS
+      : SKILL_GROUPS.filter((g) => g.category === selectedCategory);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from("[data-skill-card]", {
+          y: 22,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: "power2.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: "[data-skills-grid]",
+            start: "top 84%",
+            once: true,
+          },
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="skills"
-      className="section-padding bg-bg-color relative overflow-hidden"
+      className="py-20 px-4 sm:px-6 lg:px-8 border-b border-border"
     >
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-40 left-40 w-64 h-64 bg-main-color rounded-full blur-3xl"></div>
-        <div className="absolute bottom-40 right-40 w-64 h-64 bg-accent-color rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-20">
-          <h2 className="text-5xl md:text-6xl font-black leading-none mb-6">
-            My{" "}
-            <span className="bg-gradient-to-r from-main-color to-accent-color bg-clip-text text-transparent">
-              Skills
-            </span>
-          </h2>
-          <p className="text-xl text-second-color max-w-3xl mx-auto">
-            A comprehensive overview of my technical expertise and proficiency
-            levels across various technologies and domains.
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-main-color to-accent-color mx-auto rounded-full mt-6"></div>
-        </div>
-
-        {/* Skills Grid */}
-        <div className="space-y-16">
-          {Object.entries(skillsByCategory).map(([category, skills]) => (
-            <div key={category} className="space-y-8">
-              <h3 className="text-3xl font-bold text-text-color text-center">
-                <span className="text-main-color">{category}</span> Skills
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {skills.map((skill, index) => (
-                  <div
-                    key={index}
-                    className="group bg-card-bg border border-card-border rounded-2xl p-8 backdrop-blur-sm hover:border-main-color/50 hover:shadow-2xl hover:shadow-main-color/10 transform hover:-translate-y-2 transition-all duration-500"
-                  >
-                    {/* Skill Icon */}
-                    <div className="text-6xl text-main-color mb-6 group-hover:scale-110 transition-transform duration-300">
-                      <i className={skill.icon}></i>
-                    </div>
-
-                    {/* Skill Title */}
-                    <h4 className="text-2xl font-bold text-text-color mb-4 group-hover:text-main-color transition-colors duration-300">
-                      {skill.title}
-                    </h4>
-
-                    {/* Skill Description */}
-                    <p className="text-second-color leading-relaxed mb-6">
-                      {skill.description}
-                    </p>
-
-                    {/* Skill Level Bar */}
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-main-color font-medium">
-                          Proficiency
-                        </span>
-                        <span className="text-sm text-second-color">
-                          {skill.level}%
-                        </span>
-                      </div>
-                      <div className="w-full bg-card-border rounded-full h-2">
-                        <div
-                          className="bg-gradient-to-r from-main-color to-accent-color h-2 rounded-full transition-all duration-1000 ease-out"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
-                    </div>
-
-                    {/* Category Badge */}
-                    <div className="mt-6">
-                      <span className="inline-block px-3 py-1 bg-main-color/10 text-main-color text-xs font-semibold rounded-full border border-main-color/20">
-                        {skill.category}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Additional Info */}
-        <div className="mt-20 text-center">
-          <div className="bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-2xl p-8 backdrop-blur-sm">
-            <h3 className="text-2xl font-bold text-text-color mb-4">
-              <i className="bx bx-bulb text-main-color mr-2"></i>
-              Always Learning
-            </h3>
-            <p className="text-second-color text-lg max-w-2xl mx-auto">
-              I'm constantly expanding my skill set and staying updated with the
-              latest technologies. Currently exploring advanced React patterns,
-              TypeScript, and cloud technologies.
+      <div className="max-w-[1360px] mx-auto space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+              Technical Skills
+            </h2>
+            <p className="text-muted text-base">
+              Core stack across front-end architecture, REST APIs, databases,
+              testing, performance, and AI tooling.
             </p>
-            <div className="mt-6 flex justify-center space-x-4">
-              <span className="inline-flex items-center px-4 py-2 bg-main-color/10 text-main-color text-sm font-medium rounded-full">
-                <i className="bx bx-time mr-2"></i>
-                Continuous Learning
-              </span>
-              <span className="inline-flex items-center px-4 py-2 bg-accent-color/10 text-accent-color text-sm font-medium rounded-full">
-                <i className="bx bx-trending-up mr-2"></i>
-                Skill Growth
-              </span>
-            </div>
           </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter skills by category"
+            className="flex flex-wrap gap-1.5"
+          >
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`relative px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                    active
+                      ? "text-white"
+                      : "text-muted hover:text-ink border border-border bg-surface"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="skill-filter-pill"
+                      className="absolute inset-0 rounded-md bg-accent"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div
+          data-skills-grid
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          {visibleGroups.map((group) => {
+            const GroupIcon = group.icon;
+            return (
+              <SpotlightCard
+                key={group.category}
+                data-skill-card
+                className="p-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <span className="p-1.5 rounded-md bg-accent/10 text-accent">
+                        <GroupIcon className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <h3 className="font-display text-lg font-semibold text-ink">
+                        {group.category}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-xs text-muted">
+                      {group.items.length}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => {
+                      const ItemIcon = item.icon;
+                      return (
+                        <span
+                          key={item.label}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1.5 rounded bg-canvas border border-border text-muted hover:text-ink hover:border-accent/50 transition-colors"
+                        >
+                          <ItemIcon
+                            className="w-3.5 h-3.5 text-accent shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              </SpotlightCard>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="sk-bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111115"/>
+      <stop offset="100%" stop-color="#1A1215"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sk-bg)"/>
+  <rect x="36" y="32" width="728" height="436" rx="16" fill="#141418" stroke="#27272A" stroke-width="2"/>
+  <rect x="36" y="32" width="728" height="54" rx="16" fill="#1C1C22"/>
+  <text x="64" y="65" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="800">Shop<tspan fill="#EF4444">Kart</tspan></text>
+  <rect x="240" y="45" width="260" height="28" rx="14" fill="#09090B" stroke="#27272A"/>
+  <text x="260" y="63" fill="#71717A" font-family="system-ui, sans-serif" font-size="11">Search electronics, apparel, audio...</text>
+  <rect x="646" y="45" width="94" height="28" rx="8" fill="#EF4444"/>
+  <text x="666" y="63" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Cart (3)</text>
+
+  <!-- Product Card 1 -->
+  <rect x="60" y="108" width="212" height="224" rx="12" fill="#09090B" stroke="#27272A"/>
+  <rect x="74" y="122" width="184" height="114" rx="8" fill="#18181B"/>
+  <circle cx="166" cy="179" r="34" fill="#EF4444" fill-opacity="0.18" stroke="#EF4444"/>
+  <path d="M148 184C148 171 156 162 166 162C176 162 184 171 184 184" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="144" y="180" width="8" height="16" rx="4" fill="#EF4444"/>
+  <rect x="180" y="180" width="8" height="16" rx="4" fill="#EF4444"/>
+  <text x="76" y="260" fill="#F4F4F5" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Studio Wireless ANC</text>
+  <text x="76" y="280" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="11">Audio · In Stock</text>
+  <text x="76" y="312" fill="#EF4444" font-family="system-ui, sans-serif" font-size="16" font-weight="700">$149.00</text>
+  <rect x="184" y="294" width="72" height="26" rx="6" fill="#EF4444"/>
+  <text x="198" y="311" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="600">+ Add</text>
+
+  <!-- Product Card 2 -->
+  <rect x="294" y="108" width="212" height="224" rx="12" fill="#09090B" stroke="#27272A"/>
+  <rect x="308" y="122" width="184" height="114" rx="8" fill="#18181B"/>
+  <rect x="372" y="148" width="56" height="62" rx="10" fill="#27272A" stroke="#3B82F6" stroke-width="2"/>
+  <circle cx="400" cy="179" r="14" stroke="#F4F4F5" stroke-width="2"/>
+  <text x="310" y="260" fill="#F4F4F5" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Chrono Smart Watch</text>
+  <text x="310" y="280" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="11">Wearables · Best Seller</text>
+  <text x="310" y="312" fill="#EF4444" font-family="system-ui, sans-serif" font-size="16" font-weight="700">$199.00</text>
+  <rect x="418" y="294" width="72" height="26" rx="6" fill="#27272A"/>
+  <text x="432" y="311" fill="#F4F4F5" font-family="system-ui, sans-serif" font-size="11" font-weight="600">+ Add</text>
+
+  <!-- Order Summary Panel -->
+  <rect x="528" y="108" width="212" height="334" rx="12" fill="#09090B" stroke="#EF4444" stroke-opacity="0.45"/>
+  <text x="548" y="138" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Checkout Summary</text>
+  <line x1="548" y1="152" x2="720" y2="152" stroke="#27272A"/>
+  <text x="548" y="182" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="12">Studio Wireless ANC</text>
+  <text x="674" y="182" fill="#FFFFFF" font-family="monospace" font-size="12">$149</text>
+  <text x="548" y="212" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="12">Chrono Watch</text>
+  <text x="674" y="212" fill="#FFFFFF" font-family="monospace" font-size="12">$199</text>
+  <text x="548" y="242" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="12">Shipping</text>
+  <text x="674" y="242" fill="#10B981" font-family="monospace" font-size="12">FREE</text>
+  <line x1="548" y1="336" x2="720" y2="336" stroke="#27272A"/>
+  <text x="548" y="364" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Total</text>
+  <text x="658" y="364" fill="#EF4444" font-family="monospace" font-size="15" font-weight="700">$348.00</text>
+  <rect x="548" y="384" width="172" height="38" rx="8" fill="#EF4444"/>
+  <text x="590" y="408" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Place Order</text>
+
+  <!-- Bottom promo banner -->
+  <rect x="60" y="352" width="446" height="90" rx="12" fill="#18181B" stroke="#27272A"/>
+  <text x="82" y="388" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Express Checkout &amp; Order Tracking</text>
+  <text x="82" y="414" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="12">JWT Auth · Cart Persistence · Real-time Inventory</text>
+</svg>
