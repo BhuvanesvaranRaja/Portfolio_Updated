@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -14,6 +13,7 @@ import {
   Gauge,
   Network,
 } from "lucide-react";
+import SpotlightCard from "./SpotlightCard";
 import {
   SiExpress,
   SiGithubactions,
@@ -130,13 +130,9 @@ const MARQUEE_STACK: {
 ];
 
 export default function Home() {
-  const [activeId, setActiveId] = useState<string>(IMPACT_METRICS[0].id);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-
-  const activeMetric =
-    IMPACT_METRICS.find((m) => m.id === activeId) ?? IMPACT_METRICS[0];
 
   const handleCopyEmail = async () => {
     try {
@@ -214,8 +210,8 @@ export default function Home() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center pb-16">
-        <div className="lg:col-span-7 space-y-6">
+      <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-12 items-center pb-16">
+        <div className="lg:col-span-6 space-y-6">
           <div
             data-hero-reveal
             className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-ink px-3.5 py-1.5 rounded-full border border-border bg-surface/90 backdrop-blur-sm"
@@ -295,115 +291,110 @@ export default function Home() {
           </div>
         </div>
 
-        <div data-hero-reveal className="lg:col-span-5">
-          <div className="rounded-xl border border-border bg-surface/95 backdrop-blur-md overflow-hidden shadow-2xl shadow-black/25">
-            <div className="px-4 py-3 border-b border-border flex items-center justify-between bg-canvas/40">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-accent/80" aria-hidden="true" />
-                <span className="text-xs font-medium text-ink">
-                  Production Impact Deck
+        <div data-hero-reveal className="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+          {/* 1. Lighthouse 62 -> 90+ with circular gauge */}
+          <SpotlightCard className="p-5 sm:p-6">
+            <div className="h-full flex items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="font-mono text-xs text-accent">Performance</span>
+                <div className="font-display text-2xl sm:text-3xl font-bold text-ink">
+                  62 → 90+
+                </div>
+                <p className="text-xs text-muted">Lighthouse · -35% bundle</p>
+              </div>
+              <svg viewBox="0 0 48 48" className="w-12 h-12 shrink-0" aria-hidden="true">
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="19"
+                  fill="none"
+                  stroke="rgb(var(--color-border))"
+                  strokeWidth="3.5"
+                />
+                <circle
+                  cx="24"
+                  cy="24"
+                  r="19"
+                  fill="none"
+                  stroke="rgb(var(--color-accent))"
+                  strokeWidth="3.5"
+                  strokeDasharray="107 120"
+                  strokeLinecap="round"
+                  transform="rotate(-90 24 24)"
+                />
+                <text
+                  x="24"
+                  y="27.5"
+                  textAnchor="middle"
+                  fill="rgb(var(--color-ink))"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  fontFamily="monospace"
+                >
+                  90+
+                </text>
+              </svg>
+            </div>
+          </SpotlightCard>
+
+          {/* 2. API Calls -40% */}
+          <SpotlightCard className="p-5 sm:p-6">
+            <div className="h-full flex flex-col justify-between gap-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="font-mono text-xs text-accent">API Cache</span>
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-ink">
+                    -40%
+                  </div>
+                  <p className="text-xs text-muted">Redundant API Calls</p>
+                </div>
+                <span className="p-2.5 rounded-lg bg-accent/10 text-accent shrink-0">
+                  <Network className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-accent">
-                Verified Metrics
+              <div className="h-1.5 w-full rounded-full bg-border overflow-hidden">
+                <div className="h-full w-[60%] rounded-full bg-accent" />
+              </div>
+            </div>
+          </SpotlightCard>
+
+          {/* 3. Enterprise Dashboards 10,000+ */}
+          <SpotlightCard className="p-5 sm:p-6">
+            <div className="h-full flex items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="font-mono text-xs text-accent">Data Scale</span>
+                <div className="font-display text-2xl sm:text-3xl font-bold text-ink">
+                  10,000+
+                </div>
+                <p className="text-xs text-muted">Enterprise Records</p>
+              </div>
+              <div className="flex items-end gap-1.5 h-10 shrink-0" aria-hidden="true">
+                {[40, 65, 50, 85, 70, 100].map((h, i) => (
+                  <span
+                    key={i}
+                    className="w-1.5 rounded-sm bg-accent/80"
+                    style={{ height: `${h}%` }}
+                  />
+                ))}
+              </div>
+            </div>
+          </SpotlightCard>
+
+          {/* 4. Scoped AI Tooling */}
+          <SpotlightCard className="p-5 sm:p-6">
+            <div className="h-full flex items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="font-mono text-xs text-accent">AI + Security</span>
+                <div className="font-display text-2xl sm:text-3xl font-bold text-ink">
+                  RBAC + MCP
+                </div>
+                <p className="text-xs text-muted">Scoped LLM Tools</p>
+              </div>
+              <span className="p-2.5 rounded-lg bg-accent/10 text-accent shrink-0">
+                <Bot className="w-5 h-5" aria-hidden="true" />
               </span>
             </div>
-
-            <div
-              role="tablist"
-              aria-label="Production impact metrics"
-              className="grid grid-cols-2 border-b border-border bg-canvas/30"
-            >
-              {IMPACT_METRICS.map((metric) => {
-                const isSelected = metric.id === activeMetric.id;
-                const Icon = metric.icon;
-                return (
-                  <button
-                    key={metric.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    aria-controls={`panel-${metric.id}`}
-                    id={`tab-${metric.id}`}
-                    onClick={() => setActiveId(metric.id)}
-                    className={`relative text-left px-4 py-3.5 transition-colors ${
-                      isSelected
-                        ? "bg-surface text-ink"
-                        : "text-muted hover:text-ink hover:bg-surface/50"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-sm font-bold text-ink">
-                        {metric.value}
-                      </span>
-                      <Icon
-                        className={`w-4 h-4 ${
-                          isSelected ? "text-accent" : "text-muted"
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div className="text-xs text-muted mt-0.5 truncate">
-                      {metric.label}
-                    </div>
-                    {isSelected && (
-                      <motion.div
-                        layoutId="impact-tab-indicator"
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 32,
-                        }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeMetric.id}
-                role="tabpanel"
-                id={`panel-${activeMetric.id}`}
-                aria-labelledby={`tab-${activeMetric.id}`}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                className="p-5 space-y-4"
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-xs font-mono text-accent">
-                    {activeMetric.domain}
-                  </span>
-                  <span className="font-mono text-xs text-muted">
-                    {activeMetric.value}
-                  </span>
-                </div>
-
-                <p className="text-sm text-ink leading-relaxed">
-                  {activeMetric.summary}
-                </p>
-
-                <ul className="space-y-1.5 pt-1">
-                  {activeMetric.techniques.map((tech) => (
-                    <li
-                      key={tech}
-                      className="flex items-center gap-2 text-xs text-muted"
-                    >
-                      <span
-                        className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{tech}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
 
