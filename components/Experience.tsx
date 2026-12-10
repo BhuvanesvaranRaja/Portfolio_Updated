@@ -23,7 +23,7 @@ const RECRUITER_STATS = [
     icon: Briefcase,
   },
   {
-    value: "4 Platforms",
+    value: "6+ Platforms",
     label: "Shipped End-to-End",
     sub: "Healthcare, Compliance, Photo, CMS",
     icon: Layers,
