@@ -51,15 +51,6 @@ export default function Preloader() {
   };
 
   useEffect(() => {
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reduced) {
-      setDone(true);
-      return;
-    }
-
     document.body.style.overflow = "hidden";
 
     // Canvas magnetic energy motes drawn into the Arc Reactor core
